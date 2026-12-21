@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { siteConfig } from "../config/siteConfig";
 import { Menu, X, Phone, ChevronRight, MessageCircle } from "lucide-react";
-import logoImg from "../assets/images/logo.png";
+import logoImg from "../assets/images/valet-logo.svg";
+import { navigateTo } from "../utils/router";
 
-export default function Navbar() {
+export default function Navbar({ currentPath = "/" }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const isHomePage = currentPath === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,15 +53,16 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a
-            href="#home"
+            href="/#home"
+            onClick={(e) => navigateTo("/#home", e)}
             className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
             aria-label="PARKIKO Home"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden bg-[#006B45]/10 flex items-center justify-center p-1 border border-[#006B45]/20 group-hover:border-[#006B45] transition-colors">
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-[#EAF5EF] flex items-center justify-center border border-[#006B45]/20 group-hover:border-[#006B45] transition-colors">
               <img
                 src={logoImg}
                 alt="PARKIKO Logo"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-contain scale-110"
                 onError={(e) => {
                   e.target.style.display = "none";
                   e.target.nextSibling.style.display = "flex";
@@ -87,11 +90,13 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             {siteConfig.navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const isActive = isHomePage && activeSection === link.href.replace("#", "");
+              const targetHref = `/${link.href}`;
               return (
                 <a
                   key={link.label}
-                  href={link.href}
+                  href={targetHref}
+                  onClick={(e) => navigateTo(targetHref, e)}
                   className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
                     isActive
                       ? "text-[#006B45] bg-[#EAF5EF] font-semibold"
@@ -116,7 +121,8 @@ export default function Navbar() {
             </a>
             
             <a
-              href="#contact"
+              href="/#contact"
+              onClick={(e) => navigateTo("/#contact", e)}
               className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#006B45] hover:bg-[#00452F] shadow-sm hover:shadow transition-all duration-200 active:scale-95"
             >
               Get in Touch
@@ -149,12 +155,16 @@ export default function Navbar() {
         <div className="md:hidden bg-white border-b border-slate-200 shadow-xl transition-all animate-in slide-in-from-top-2 duration-200">
           <div className="px-4 pt-3 pb-6 space-y-2">
             {siteConfig.navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const isActive = isHomePage && activeSection === link.href.replace("#", "");
+              const targetHref = `/${link.href}`;
               return (
                 <a
                   key={link.label}
-                  href={link.href}
-                  onClick={closeMenu}
+                  href={targetHref}
+                  onClick={(e) => {
+                    closeMenu();
+                    navigateTo(targetHref, e);
+                  }}
                   className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
                     isActive
                       ? "bg-[#EAF5EF] text-[#006B45] font-semibold"
@@ -179,8 +189,11 @@ export default function Navbar() {
                 <span>Chat on WhatsApp</span>
               </a>
               <a
-                href="#contact"
-                onClick={closeMenu}
+                href="/#contact"
+                onClick={(e) => {
+                  closeMenu();
+                  navigateTo("/#contact", e);
+                }}
                 className="flex items-center justify-center w-full py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-[#006B45] hover:bg-[#00452F] shadow-sm transition-colors"
               >
                 Get in Touch

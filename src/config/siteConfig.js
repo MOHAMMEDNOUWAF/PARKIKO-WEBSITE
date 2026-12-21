@@ -6,9 +6,26 @@
 export const siteConfig = {
   brand: {
     name: "PARKIKO",
+    appName: "Parkiko",
+    packageName: "com.parkiko.parkiko",
+    developerName: "Parkiko Valet Services",
     tagline: "Valet Parking Service",
     subheadline: "Smart, Seamless, and Stress-Free Parking Operations",
     established: "2024",
+  },
+
+  legal: {
+    appName: "Parkiko",
+    packageName: "com.parkiko.parkiko",
+    developerName: "Parkiko Valet Services",
+    grievanceOfficer: "Grievance Officer – Parkiko Valet Services",
+    grievanceEmail: "parkikoadmin@gmail.com",
+    cityState: "Kochi, Kerala",
+    country: "India",
+    jurisdiction: "Kochi, Kerala, India",
+    effectiveDate: "December 1, 2026",
+    retentionDays: 90,
+    grievanceResponseDays: 90,
   },
   
   contact: {

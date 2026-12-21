@@ -1,7 +1,8 @@
 import React from "react";
 import { siteConfig } from "../config/siteConfig";
 import { Phone, Mail, MapPin, MessageCircle, ArrowUp } from "lucide-react";
-import logoImg from "../assets/images/logo.png";
+import logoImg from "../assets/images/valet-logo.svg";
+import { navigateTo } from "../utils/router";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -20,12 +21,17 @@ export default function Footer() {
 
           {/* Col 1: Brand Info (7 cols) */}
           <div className="lg:col-span-7 flex flex-col items-start">
-            <a href="#home" className="flex items-center gap-2.5 mb-4 group" aria-label="PARKIKO Home">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/10 p-1 flex items-center justify-center border border-white/20">
+            <a
+              href="/#home"
+              onClick={(e) => navigateTo("/#home", e)}
+              className="flex items-center gap-2.5 mb-4 group"
+              aria-label="PARKIKO Home"
+            >
+              <div className="w-11 h-11 rounded-xl overflow-hidden bg-[#EAF5EF] flex items-center justify-center border border-white/20 shadow-sm">
                 <img
                   src={logoImg}
                   alt="PARKIKO Logo"
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain scale-110"
                   onError={(e) => {
                     e.target.style.display = "none";
                     if (e.target.nextSibling) {
@@ -33,7 +39,7 @@ export default function Footer() {
                     }
                   }}
                 />
-                <div className="hidden w-full h-full items-center justify-center font-bold text-white text-lg">
+                <div className="hidden w-full h-full items-center justify-center font-bold text-[#00452F] text-lg">
                   P
                 </div>
               </div>
@@ -169,11 +175,37 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Bar: Copyright & Back-to-Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/60">
-          <p>
-            &copy; {CURRENT_YEAR} PARKIKO Valet Parking Service. All rights reserved.
-          </p>
+        {/* Bottom Bar: Copyright, Legal Links & Back-to-Top */}
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-emerald-100/70">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p>
+              &copy; {CURRENT_YEAR} {siteConfig.brand.developerName}. All rights reserved.
+            </p>
+            <span className="hidden sm:inline text-white/20">|</span>
+            <nav aria-label="Legal Navigation" className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="/privacy-policy"
+                onClick={(e) => navigateTo("/privacy-policy", e)}
+                className="hover:text-white underline-offset-4 hover:underline transition-colors"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/terms"
+                onClick={(e) => navigateTo("/terms", e)}
+                className="hover:text-white underline-offset-4 hover:underline transition-colors"
+              >
+                Terms
+              </a>
+              <a
+                href="/data-deletion"
+                onClick={(e) => navigateTo("/data-deletion", e)}
+                className="hover:text-white underline-offset-4 hover:underline transition-colors"
+              >
+                Data Deletion
+              </a>
+            </nav>
+          </div>
 
           <div className="flex items-center gap-4">
             <span className="text-emerald-300/80">

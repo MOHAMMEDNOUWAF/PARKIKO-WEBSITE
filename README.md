@@ -20,12 +20,12 @@ Official business website for **PARKIKO – Valet Parking Service**, providing p
 ```
 parkiko-web/
 ├── public/
-│   └── favicon.png
+│   └── favicon.svg
 ├── src/
 │   ├── assets/
 │   │   ├── icons/
 │   │   └── images/
-│   │       └── logo.png
+│   │       └── valet-logo.svg
 │   ├── components/
 │   │   ├── Navbar.jsx        # Navigation bar & mobile drawer
 │   │   ├── Hero.jsx          # Hero section with headline & direct CTAs
