@@ -96,7 +96,7 @@ export default function DataDeletion() {
           </a>
         </div>
         <div className="min-w-0 break-words">
-          <span className="font-bold">Processing Time:</span> Within 7 business days (max 30 days)
+          <span className="font-bold">Processing Time:</span> Target 7 business days (max 30 days; within 90-day DPDP Act limit)
         </div>
       </section>
 
@@ -159,8 +159,15 @@ export default function DataDeletion() {
                 record.
               </li>
               <li>
-                We confirm deletion by email once completed (typically within{" "}
-                <strong>7 business days</strong>).
+                <strong>Identity Verification:</strong> To prevent unauthorized third-party
+                deletions, we verify ownership before erasing records—typically via a confirmation
+                call or WhatsApp message to the registered mobile number, or venue manager
+                confirmation for staff accounts.
+              </li>
+              <li>
+                Once verified, we confirm deletion by email (target{" "}
+                <strong>7 business days</strong>, maximum <strong>30 days</strong>, within the
+                90-day India DPDP Act statutory timeline).
               </li>
             </ol>
           </div>

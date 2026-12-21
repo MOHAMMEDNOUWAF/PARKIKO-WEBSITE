@@ -89,7 +89,9 @@ export default function PrivacyPolicy() {
               <br />
               <strong>Purpose:</strong> Formatted directly in your browser to open a pre-filled
               WhatsApp chat with our operations team. Our public website does not store inquiry
-              submissions in a database or use advertising/tracking cookies.
+              submissions in a database or set advertising/tracking cookies. Standard web hosting
+              (Vercel) and Google Fonts requests process basic network metadata (such as IP
+              address and browser User-Agent) required to deliver the page.
             </p>
           </div>
         </div>
@@ -260,8 +262,9 @@ export default function PrivacyPolicy() {
             | <strong>Phone:</strong> {contact.phone}
           </p>
           <p>
-            <strong>Response Timeline:</strong> We acknowledge grievances promptly and resolve all
-            requests within <strong>up to {legal.grievanceResponseDays} days</strong> as
+            <strong>Response Timeline:</strong> We aim to complete verified deletion requests
+            within <strong>7–30 days</strong>, acknowledge all grievances promptly, and resolve
+            every request within <strong>up to {legal.grievanceResponseDays} days</strong> as
             prescribed under the DPDP Act, 2023. If unresolved, you may escalate to the Data
             Protection Board of India.
           </p>
