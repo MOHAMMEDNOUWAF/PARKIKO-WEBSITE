@@ -2,6 +2,31 @@ import React, { useState } from "react";
 import { siteConfig } from "../config/siteConfig";
 import { MessageCircle, Phone, Mail, Send, CheckCircle2, Clock } from "lucide-react";
 
+const ALLOWED_VENUES = new Set([
+  "Hospital",
+  "Hotel",
+  "Mall",
+  "Private Event",
+  "Commercial Tower",
+]);
+
+function cleanSingleLine(value, maxLen) {
+  return String(value || "")
+    .replace(/\p{Cc}+/gu, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function cleanMultiLine(value, maxLen) {
+  return String(value || "")
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/\p{Cc}+/gu, ""))
+    .join("\n")
+    .trim()
+    .slice(0, maxLen);
+}
+
 export default function ContactCTA() {
   const { ctaSection, contact, socialLinks } = siteConfig;
 
@@ -9,7 +34,6 @@ export default function ContactCTA() {
     name: "",
     phone: "",
     venueType: "Hospital",
-    email: "",
     message: "",
   });
 
@@ -17,16 +41,25 @@ export default function ContactCTA() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
+    const name = cleanSingleLine(formData.name, 80);
+    const phone = cleanSingleLine(formData.phone, 20);
+    const venueType = ALLOWED_VENUES.has(formData.venueType)
+      ? formData.venueType
+      : "Hospital";
+    const message = cleanMultiLine(formData.message, 500);
+    if (!name || !phone) return;
 
-    // Build WhatsApp URL with the form inputs
+    // Build WhatsApp URL with sanitized and URL-encoded form inputs
     const text = encodeURIComponent(
-      `Hello Parkiko, my name is ${formData.name}.\nVenue Type: ${formData.venueType}\nPhone: ${formData.phone}\nEmail: ${formData.email || "N/A"}\nMessage: ${formData.message || "I would like to inquire about your valet parking services."}`
+      `Hello Parkiko, my name is ${name}.\nVenue Type: ${venueType}\nPhone: ${phone}\nMessage: ${message || "I would like to inquire about your valet parking services."}`
     );
     const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${text}`;
 
-    const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    // Open blank tab first, detach opener, then navigate so modern browsers do not return null
+    const popup = window.open("", "_blank");
     if (popup) {
+      popup.opener = null;
+      popup.location.href = whatsappUrl;
       setSubmitted(true);
     } else {
       window.location.href = whatsappUrl;
@@ -164,6 +197,7 @@ export default function ContactCTA() {
                       type="text"
                       autoComplete="name"
                       required
+                      maxLength={80}
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -183,6 +217,9 @@ export default function ContactCTA() {
                         inputMode="tel"
                         autoComplete="tel"
                         required
+                        maxLength={20}
+                        pattern="[0-9+\-\s()]{7,20}"
+                        title="Enter a valid phone number (7–20 digits)"
                         placeholder="+91 96455..."
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -217,6 +254,7 @@ export default function ContactCTA() {
                       id="message"
                       name="message"
                       rows={3}
+                      maxLength={500}
                       placeholder="Estimated vehicle volume, location, or preferred start date..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}

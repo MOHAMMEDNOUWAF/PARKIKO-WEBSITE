@@ -3,6 +3,19 @@ import { CheckCircle2, Mail, Smartphone, Globe, Send } from "lucide-react";
 import LegalLayout from "../components/LegalLayout";
 import { siteConfig } from "../config/siteConfig";
 
+const ALLOWED_REQUEST_TYPES = new Set([
+  "Staff Account & Profile Deletion",
+  "Customer Valet Ticket / Vehicle Record Deletion",
+  "All Associated Personal Data",
+]);
+
+function cleanSingleLine(value, maxLen) {
+  return String(value || "")
+    .replace(/\p{Cc}+/gu, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
 export default function DataDeletion() {
   const { legal, contact } = siteConfig;
 
@@ -39,13 +52,19 @@ export default function DataDeletion() {
 
   const handleDeletionSubmit = (e) => {
     e.preventDefault();
-    if (!identifier.trim()) return;
+    const safeType = ALLOWED_REQUEST_TYPES.has(requestType)
+      ? requestType
+      : "Staff Account & Profile Deletion";
+    const safeIdentifier = cleanSingleLine(identifier, 80);
+    const safeName = cleanSingleLine(name, 80);
+    const safeNotes = cleanSingleLine(notes, 250);
+    if (!safeIdentifier) return;
 
     const subject = encodeURIComponent(
-      `[${legal.appName}] Data Deletion Request – ${requestType}`
+      `[${legal.appName}] Data Deletion Request – ${safeType}`
     );
     const body = encodeURIComponent(
-      `Hello ${legal.developerName} Privacy Team,\n\nPlease delete my data associated with the ${legal.appName} app (${legal.packageName}).\n\n• Request Type: ${requestType}\n• Full Name: ${name || "Not provided"}\n• Registered Phone / Staff ID / Vehicle Plate: ${identifier}\n• Additional Details: ${notes || "None"}\n\nThank you.`
+      `Hello ${legal.developerName} Privacy Team,\n\nPlease delete my data associated with the ${legal.appName} app (${legal.packageName}).\n\n• Request Type: ${safeType}\n• Full Name: ${safeName || "Not provided"}\n• Registered Phone / Staff ID / Vehicle Plate: ${safeIdentifier}\n• Additional Details: ${safeNotes || "None"}\n\nThank you.`
     );
 
     setSubmitted(true);
@@ -283,6 +302,7 @@ export default function DataDeletion() {
                   type="text"
                   autoComplete="tel"
                   required
+                  maxLength={80}
                   placeholder="e.g. +91 98XXX XXXXX or ST-108"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
@@ -304,6 +324,7 @@ export default function DataDeletion() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength={80}
                   placeholder="Your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -322,6 +343,7 @@ export default function DataDeletion() {
                   id="del-notes"
                   name="notes"
                   type="text"
+                  maxLength={250}
                   placeholder="Venue name or approx. date"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}

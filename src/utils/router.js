@@ -18,7 +18,21 @@ export function navigateTo(to, event) {
     event.preventDefault();
   }
 
-  const url = new URL(to, window.location.origin);
+  let url;
+  try {
+    url = new URL(to, window.location.origin);
+  } catch {
+    return;
+  }
+
+  // Only allow same-origin HTTP(S) SPA navigation
+  if (
+    url.origin !== window.location.origin ||
+    (url.protocol !== "http:" && url.protocol !== "https:")
+  ) {
+    return;
+  }
+
   const currentPath = normalizePath(window.location.pathname);
   const targetPath = normalizePath(url.pathname);
 
