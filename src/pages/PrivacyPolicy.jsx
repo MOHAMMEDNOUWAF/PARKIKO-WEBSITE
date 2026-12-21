@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
         </h2>
         <p className="text-[#64748B]">
           <strong className="text-[#101820]">{legal.appName}</strong> (Android package:{" "}
-          <code className="px-1.5 py-0.5 rounded bg-slate-100 text-xs text-[#101820]">
+          <code className="px-1.5 py-0.5 rounded bg-slate-100 text-xs text-[#101820] break-all">
             {legal.packageName}
           </code>
           ) and this website are operated by{" "}
@@ -145,8 +145,8 @@ export default function PrivacyPolicy() {
             WhatsApp on your device when sending a customer retrieval alert or website inquiry.
           </li>
           <li>
-            <strong className="text-[#101820]">Google Fonts & Unsplash CDN:</strong> Serves
-            standard web typography and static showcase photography on our public website.
+            <strong className="text-[#101820]">Google Fonts:</strong> Serves standard web
+            typography on our public website.
           </li>
         </ul>
       </section>
@@ -165,7 +165,7 @@ export default function PrivacyPolicy() {
           <strong className="text-[#101820]">Withdrawing consent:</strong> You can revoke Camera
           or Photo access anytime in your device settings, and you can withdraw consent for
           personal data processing at any time by emailing{" "}
-          <a href={`mailto:${legal.grievanceEmail}`} className="text-[#006B45] font-semibold hover:underline">
+          <a href={`mailto:${legal.grievanceEmail}`} className="text-[#006B45] font-semibold hover:underline break-all sm:break-normal">
             {legal.grievanceEmail}
           </a>{" "}
           or submitting a request on our{" "}
@@ -254,7 +254,7 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong>Email:</strong>{" "}
-            <a href={`mailto:${legal.grievanceEmail}`} className="underline font-semibold">
+            <a href={`mailto:${legal.grievanceEmail}`} className="underline font-semibold break-all sm:break-normal">
               {legal.grievanceEmail}
             </a>{" "}
             | <strong>Phone:</strong> {contact.phone}
@@ -285,7 +285,7 @@ export default function PrivacyPolicy() {
           <strong className="text-[#101820]">18 years and above</strong>. We do not knowingly
           collect personal data from children under 18 without verifiable parental or lawful
           guardian consent. If you believe a minor&apos;s data was recorded in error, contact{" "}
-          <a href={`mailto:${legal.grievanceEmail}`} className="text-[#006B45] font-semibold hover:underline">
+          <a href={`mailto:${legal.grievanceEmail}`} className="text-[#006B45] font-semibold hover:underline break-all sm:break-normal">
             {legal.grievanceEmail}
           </a>{" "}
           for immediate deletion.

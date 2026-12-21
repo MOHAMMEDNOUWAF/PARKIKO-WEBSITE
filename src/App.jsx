@@ -4,7 +4,9 @@ import Hero from "./components/Hero";
 import Services from "./components/Services";
 import HowItWorks from "./components/HowItWorks";
 import WhyChooseUs from "./components/WhyChooseUs";
+import Statistics from "./components/Statistics";
 import Organizations from "./components/Organizations";
+import Testimonials from "./components/Testimonials";
 import ContactCTA from "./components/ContactCTA";
 import Footer from "./components/Footer";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -64,10 +66,16 @@ export default function App() {
             {/* E. Why Choose Parkiko */}
             <WhyChooseUs />
 
+            {/* F. Business Statistics */}
+            <Statistics />
+
             {/* G. Trusted Organizations */}
             <Organizations />
 
-            {/* H. Contact / CTA Section */}
+            {/* H. Testimonials */}
+            <Testimonials />
+
+            {/* I. Contact / CTA Section */}
             <ContactCTA />
           </>
         );
@@ -75,7 +83,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#101820] selection:bg-[#EAF5EF] selection:text-[#00452F]">
+    <div className="min-h-screen min-h-dvh flex flex-col bg-white text-[#101820] selection:bg-[#EAF5EF] selection:text-[#00452F]">
       {/* A. Navigation Bar */}
       <Navbar currentPath={currentPath} />
 

@@ -107,7 +107,7 @@ export default function TermsOfService() {
             /data-deletion
           </a>{" "}
           or by emailing{" "}
-          <a href={`mailto:${contact.email}`} className="text-[#006B45] font-semibold hover:underline">
+          <a href={`mailto:${contact.email}`} className="text-[#006B45] font-semibold hover:underline break-all sm:break-normal">
             {contact.email}
           </a>
           .

@@ -3,27 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
     <!-- Primary Meta Tags -->
     <title>PARKIKO – Valet Parking Service | Park Smart. Live Stress Free.</title>
     <meta name="title" content="PARKIKO – Valet Parking Service | Park Smart. Live Stress Free." />
     <meta name="description" content="Professional valet parking services for hospitals, hotels, malls and commercial locations. A safer, faster and hassle-free parking experience." />
-    <meta name="keywords" content="valet parking, hospital valet, hotel valet, mall valet, premium valet service, car parking management, Parkiko" />
+    <meta name="keywords" content="valet parking, hospital valet, hotel valet, mall valet, valet parking Kochi, car parking management, Parkiko" />
     <meta name="theme-color" content="#006B45" />
+
+    <!-- TODO: Replace YOUR-DOMAIN.com with your live production domain -->
+    <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
     <meta property="og:title" content="PARKIKO – Professional Valet Parking Services" />
     <meta property="og:description" content="Safe, fast, and organized valet parking solutions for hospitals, hotels, and shopping malls." />
-    <meta property="og:image" content="/favicon.svg" />
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PARKIKO – Valet Parking Service in Kochi, Kerala" />
 
-    <!-- Google Fonts: Inter -->
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PARKIKO – Professional Valet Parking Services" />
+    <meta name="twitter:description" content="Safe, fast, and organized valet parking solutions for hospitals, hotels, and shopping malls." />
+    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.png" />
+
+    <!-- Structured Data (LocalBusiness JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Parkiko Valet Services",
+        "alternateName": "PARKIKO",
+        "description": "Professional valet parking services for hospitals, hotels, malls and commercial locations.",
+        "url": "https://YOUR-DOMAIN.com/",
+        "image": "https://YOUR-DOMAIN.com/og-image.png",
+        "logo": "https://YOUR-DOMAIN.com/favicon.svg",
+        "telephone": "+919645541691",
+        "email": "parkikoadmin@gmail.com",
+        "foundingDate": "2024",
+        "areaServed": {
+          "@type": "City",
+          "name": "Kochi"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Parkiko Operations HQ",
+          "addressLocality": "Kochi",
+          "addressRegion": "Kerala",
+          "postalCode": "682001",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+919645541691",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Malayalam"]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google Fonts (non-blocking load with swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    >
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
   </head>
-  <body class="bg-white text-[#101820] antialiased selection:bg-[#EAF5EF] selection:text-[#00452F] overflow-x-hidden">
+  <body class="bg-white text-[#101820] antialiased selection:bg-[#EAF5EF] selection:text-[#00452F]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
