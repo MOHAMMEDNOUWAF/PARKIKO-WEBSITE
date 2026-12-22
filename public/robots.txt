@@ -1,5 +1,4 @@
-# TODO: Replace YOUR-DOMAIN.com with your live production domain
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://parkikovaletservice.in/sitemap.xml
