@@ -48,10 +48,12 @@ export const siteConfig = {
     supportEmail: "parkikoadmin@gmail.com",
     address: {
       line1: "5/453 School Padi, Chapanangadi PO",
+      line2: "Chapanangadi, Malappuram, Kerala, India 676503",
       city: "Chapanangadi, Malappuram",
       state: "Kerala",
       country: "India",
       pincode: "676503",
+      full: "5/453 School Padi, Chapanangadi PO, Chapanangadi, Malappuram, Kerala, India 676503",
     },
     operatingHours: "24/7 Operations & On-Demand Support",
   },

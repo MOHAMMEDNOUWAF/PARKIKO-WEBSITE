@@ -252,7 +252,10 @@ export default function PrivacyPolicy() {
         <div className="mt-3 p-4 rounded-xl bg-[#EAF5EF]/70 border border-[#006B45]/20 text-xs sm:text-sm text-[#00452F] space-y-1">
           <p className="font-bold">Grievance Officer & Contact</p>
           <p>
-            <strong>Entity:</strong> {legal.developerName} ({legal.jurisdiction})
+            <strong>Entity:</strong> {legal.developerName}
+          </p>
+          <p>
+            <strong>Address:</strong> {contact.address.full}
           </p>
           <p>
             <strong>Email:</strong>{" "}

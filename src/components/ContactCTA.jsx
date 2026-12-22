@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { siteConfig } from "../config/siteConfig";
-import { MessageCircle, Phone, Mail, Send, CheckCircle2, Clock } from "lucide-react";
+import { MessageCircle, Phone, Mail, MapPin, Send, CheckCircle2, Clock } from "lucide-react";
 
 const ALLOWED_VENUES = new Set([
   "Hospital",
@@ -153,6 +153,20 @@ export default function ContactCTA() {
                 <div className="min-w-0">
                   <p className="text-xs text-emerald-200 font-semibold uppercase">Availability</p>
                   <p className="font-medium text-white py-2">{contact.operatingHours}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 min-w-0 sm:col-span-2">
+                <div className="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center text-emerald-200 shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-emerald-200 font-semibold uppercase">Location</p>
+                  <p className="font-medium text-white break-words mt-0.5">
+                    {contact.address.line1}
+                    <br />
+                    {contact.address.line2}
+                  </p>
                 </div>
               </div>
             </div>

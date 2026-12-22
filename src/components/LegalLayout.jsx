@@ -92,7 +92,7 @@ export default function LegalLayout({ currentPath, badge, title, subtitle, child
         <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-[#EAF5EF] border border-[#006B45]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-sm text-[#00452F] print-clean">
           <div>
             <span className="font-bold">Questions about privacy or your data?</span>{" "}
-            Contact {legal.developerName} ({legal.cityState}, {legal.country}).
+            Contact {legal.developerName}, {contact.address.full}.
           </div>
           <a
             href={`mailto:${contact.email}`}
