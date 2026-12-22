@@ -136,7 +136,8 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-1" />
                 <span className="break-words">
                   {siteConfig.contact.address.line1}, {siteConfig.contact.address.city},{" "}
-                  {siteConfig.contact.address.state}, {siteConfig.contact.address.country}
+                  {siteConfig.contact.address.state}, {siteConfig.contact.address.country}{" "}
+                  {siteConfig.contact.address.pincode}
                 </span>
               </div>
 
